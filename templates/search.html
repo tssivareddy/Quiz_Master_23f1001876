@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Quiz Results{% endblock %}
+{% block content %}
+<div>
+    <h1>Search Results for "{{ search_term }}"</h1>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% else %}
+    <div class="searchResults">
+        {% if subjects %}
+        <h2>Subjects</h2>
+        {% for subject in subjects %}
+        <div class="search-item">
+            <h3><a href="{{ url_for('view_subject', id=subject.id) }}">{{ subject.name }}</a></h3>
+            <p>{{ subject.description }}</p>
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+    <div class="searchResults">
+        {% if chapters %}
+        <h2>Chapters</h2>
+        {% for chapter in chapters %}
+        <div class="search-item">
+            <h3><a href="{{ url_for('view_chapter', chapter_id=chapter.id) }}">{{ chapter.name }}</a></h3>
+            <p>{{ chapter.description }}</p>
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+    <div class="searchResults">
+        {% if quizzes %}
+        <h2>Quizzes</h2>
+        {% for quiz in quizzes %}
+        <div class="search-item">
+            <h3><a href="{{ url_for('view_quiz', quiz_id=quiz.id) }}">Quiz on {{ quiz.date_of_quiz }}</a></h3>
+            <p>Remarks: {{ quiz.remarks }}</p>
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

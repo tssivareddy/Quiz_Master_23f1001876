@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div>
+  <h1>Admin Dashboard</h1>
+  <hr>
+  <!-- Add Subject Button - Trigger Modal -->
+  <button type="button" class="btn btn-primary mb-4" data-bs-toggle="modal" data-bs-target="#addSubjectModal">
+    Add Subject
+  </button>
+
+  <!-- Modal for Adding Subject -->
+  <div class="modal fade" id="addSubjectModal" tabindex="-1" role="dialog" aria-labelledby="addSubjectModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="addSubjectModalLabel">Add Subject</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form method="POST" action="{{ url_for('add_subject') }}">
+            <div class="mb-3">
+              <label for="name" class="form-label">Subject Name</label>
+              <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea name="description" class="form-control"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Subject</button>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Display Subjects -->
+  <h2>Subjects</h2>
+  {% for subject in subjects %}
+  <div class="card mb-3">
+    <div class="card-header">
+      <h3>
+        <a href="{{ url_for('view_subject', id=subject.id) }}">{{ subject.name }}</a>
+        <!-- Info button to trigger modal -->
+      </h3>
+      <div class="subject_container">
+        <button type="button" class="btn btn-info btn-sm" data-bs-toggle="modal"
+          data-bs-target="#subjectModal{{ subject.id }}">
+          <i class="fas fa-info-circle"></i> Info
+        </button>
+        <a href="{{ url_for('delete_subject', id=subject.id) }}">
+          <button class="btn btn-sm btn-danger">Delete Subject</button>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Subject Description -->
+  <div class="modal fade" id="subjectModal{{ subject.id }}" tabindex="-1" role="dialog"
+    aria-labelledby="subjectModalLabel{{ subject.id }}" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="subjectModalLabel{{ subject.id }}">Subject Description</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>{{ subject.description }}</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

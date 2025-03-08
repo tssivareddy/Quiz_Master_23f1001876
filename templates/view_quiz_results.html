@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Quiz Results{% endblock %}
+{% block content %}
+
+<div>
+  <h1>Quiz Results</h1>
+  <hr>
+  <h2>{{ quiz.chapter.subject.name }} - {{ quiz.chapter.name }}</h2>
+  <p><strong>Date:</strong> {{ quiz.date_of_quiz }}</p>
+  <p><strong>Duration:</strong> {{ quiz.time_duration }}</p>
+  <p><strong>Your Score:</strong> {{ score }}/{{ quiz.questions|length }}</p>
+  <hr>
+
+  <h3>Your Answers:</h3>
+  {% for answer in user_answers %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">Question: {{ answer.question.question_statement }}</h5>
+      <p><strong>Your Answer:</strong> {{ answer.selected_option }}</p>
+      <p><strong>Correct Answer:</strong> {{ answer.question.correct_option }}</p>
+      <p class="{% if answer.selected_option|string == answer.question.correct_option|string %}text-success{% else %}text-danger{% endif %}">
+        {% if answer.selected_option|string == answer.question.correct_option|string %}
+          Correct
+        {% else %}
+          Incorrect
+        {% endif %}
+      </p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

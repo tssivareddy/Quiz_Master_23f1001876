@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Quiz Results{% endblock %}
+{% block content %}
+
+<div>
+  <h1>Quiz Results for {{ user.full_name }}</h1>
+  <hr>
+
+  {% for quiz_id, quiz_data in quizzes.items() %}
+  <div class="quiz-results">
+    <h2>{{ quiz_data['quiz'].chapter.subject.name }} - {{ quiz_data['quiz'].chapter.name }}</h2>
+    <p>Date: {{ quiz_data['quiz'].date_of_quiz }}</p>
+    <p>Score: {{ quiz_data['score'] }}/{{ quiz_data['quiz'].questions|length }}</p>
+    <a href="/view_more/{{user.id}}/{{quiz_id}}"><button class="btn btn-primary">View More</button></a>
+    <hr>
+  </div>
+  <hr>
+  {% endfor %}
+</div>
+
+{% endblock %}

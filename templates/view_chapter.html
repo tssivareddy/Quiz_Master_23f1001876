@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Chapter: {{ chapter.name }}{% endblock %}
+
+{% block content %}
+<div>
+    <h1>Chapter: {{ chapter.name }}</h1>
+    <hr>
+    {% if current_user.role == 'admin' %}
+    <!-- Add Quiz Button - Trigger Modal -->
+    <button type="button" class="btn btn-primary mb-4" data-bs-toggle="modal" data-bs-target="#addQuizModal">
+        Add Quiz
+    </button>
+    {% endif %}
+
+    <!-- Modal for Adding Quiz -->
+    <div class="modal fade" id="addQuizModal" tabindex="-1" role="dialog" aria-labelledby="addQuizModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addQuizModalLabel">Add Quiz</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" action="{{ url_for('add_quiz', chapter_id=chapter.id) }}">
+                        <div class="mb-3">
+                            <label for="date_of_quiz" class="form-label">Date of Quiz</label>
+                            <input type="date" name="date_of_quiz" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="time_duration" class="form-label">Time Duration (HH:MM)</label>
+                            <input type="text" name="time_duration" class="form-control" placeholder="e.g., 01:30"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="remarks" class="form-label">Remarks</label>
+                            <textarea name="remarks" class="form-control"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Quiz</button>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Display Quizzes -->
+    <h2>Quizzes</h2>
+    {% if chapter.quizzes %}
+    {% for quiz in chapter.quizzes %}
+    <div class="card mb-3">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            {% if current_user.role == 'admin' %}
+            <h3>
+                <a href="{{ url_for('view_quiz', quiz_id=quiz.id) }}">Quiz on {{ quiz.date_of_quiz }}</a>
+            </h3>
+            {% else %}
+            <h3>
+                <a href="{{ url_for('take_quiz', quiz_id=quiz.id) }}">Quiz on {{ quiz.date_of_quiz }}</a>
+            </h3>
+            {% endif %}
+            <div>
+                <button type="button" class="btn btn-info btn-sm me-2" data-bs-toggle="modal"
+                    data-bs-target="#quizModal{{ quiz.id }}">
+                    <i class="fas fa-info-circle"></i> Info
+                </button>
+                {% if current_user.role == 'admin' %}
+                <a href="{{ url_for('delete_quiz', quiz_id = quiz.id) }}">
+                    <button class="btn btn-sm btn-danger">Delete quiz</button>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Quiz Details -->
+    <div class="modal fade" id="quizModal{{ quiz.id }}" tabindex="-1" role="dialog"
+        aria-labelledby="quizModalLabel{{ quiz.id }}" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="quizModalLabel{{ quiz.id }}">Quiz Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Date:</strong> {{ quiz.date_of_quiz }}</p>
+                    <p><strong>Duration:</strong> {{ quiz.time_duration }}</p>
+                    <p><strong>Remarks:</strong> {{ quiz.remarks }}</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p>No quizzes found. Add a new quiz to get started.</p>
+    {% endif %}
+</div>
+{% endblock %}

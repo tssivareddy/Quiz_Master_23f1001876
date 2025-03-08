@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+
+<div>
+  <h1>Past Quizzes</h1>
+  <hr>
+  <!-- Display Subjects -->
+  {% for subject in subjects %}
+  <div class="card mb-3">
+    <div class="card-header">
+      <h3>{{ subject.name }}</h3>
+    </div>
+    <div class="card-body">
+      <!-- Display Chapters and Quizzes -->
+      {% for chapter in subject.chapters %}
+      <h4>{{ chapter.name }}</h4>
+      <ul>
+        {% for quiz in chapter.quizzes %}
+          <!-- Only display quizzes that have been attempted -->
+          {% if quiz.id in attempted_quiz_ids %}
+          <li>
+            <strong>Quiz:</strong> {{ quiz.date_of_quiz }} (Duration: {{ quiz.time_duration }})
+            <!-- Link to view quiz results -->
+            <a href="{{ url_for('view_quiz_results', quiz_id=quiz.id) }}" class="btn btn-info btn-sm">
+              <i class="fas fa-eye"></i> View Results
+            </a>
+          </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

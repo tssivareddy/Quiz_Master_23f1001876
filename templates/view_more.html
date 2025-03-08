@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Quiz Results{% endblock %}
+{% block content %}
+<h3>Answers:</h3>
+<div class="card mb-3">
+  {% if quiz.questions %}
+  {% for question in quiz.questions %}
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">Question: {{ question.question_statement }}</h5>
+      <p>Option 1:{{ question.option1 }}</p>
+      <p>Option 2:{{ question.option2 }}</p>
+      <p>Option 3:{{ question.option3 }}</p>
+      <p>Option 4:{{ question.option4 }}</p>
+      <p>Correct Answer:{{ question.correct_option }}</p>
+      {% if user_answers.get(question.id) %}
+      <p>Users Answer:{{ user_answers[question.id] }}</p>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}
