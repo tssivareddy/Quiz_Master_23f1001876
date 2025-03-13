@@ -65,9 +65,10 @@
     <!-- Display Questions -->
     <h2>Questions</h2>
     {% if quiz.questions %}
+    <div class="cardsContainer">
         {% for question in quiz.questions %}
-        <div class="card mb-3">
-            <div class="card-header d-flex justify-content-between align-items-center">
+        <div class="displayCard">
+            <div class="card-header">
                 <h3>{{ question.question_statement }}</h3>
                 <div>
                     <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal"
@@ -110,8 +111,9 @@
             </div>
         </div>
         {% endfor %}
+    </div>
     {% else %}
-        <p>No questions found. Add a new question to get started.</p>
+    <p>No questions found. Add a new question to get started.</p>
     {% endif %}
 </div>
 {% endblock %}

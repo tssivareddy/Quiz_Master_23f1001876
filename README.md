@@ -67,21 +67,7 @@ Before running this application, ensure that you have the following software ins
 ## Project Structure
 
 - `app.py`: The main Flask application file.
-- `requirements.txt`: A list of required Python packages for the application.
-
-## Testing
-
-If you have tests for the application, you can run them with a testing framework like `pytest`. To install `pytest`, run:
-
-```bash
-pip install pytest
-```
-
-Then, run the tests with:
-
-```bash
-pytest
-```
+- `requirements.txt`: A list of required Python packages for the application
 
 ## License
 

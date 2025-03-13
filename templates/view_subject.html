@@ -41,46 +41,43 @@
         </div>
     </div>
     {% endif %}
-
+    <div class="cardsContainer">
     {% for chapter in subject.chapters %}
-    <div class="card mb-3">
-        <div class="card-header">
+        <div class="displayCard">
             <h3>
                 <a href="{{ url_for('view_chapter', chapter_id=chapter.id) }}">{{ chapter.name }}</a>
             </h3>
             <div class="subject_container">
-                <button type="button" class="btn btn-info btn-sm" data-bs-toggle="modal"
-                    data-bs-target="#chapterModal{{ chapter.id }}">
-                    <i class="fas fa-info-circle"></i> Info
+                <button type="button" class="btn btn-info infoButton" data-bs-toggle="modal"
+                    data-bs-target="#chapterModal{{ chapter.id }}">Info
                 </button>
                 {% if current_user.role == 'admin' %}
                 <a href="{{ url_for('delete_chapter', id=chapter.id) }}">
-                    <button class="btn btn-sm btn-danger">Delete Chapter</button>
+                    <button class="btn deleteButton btn-danger">Delete Chapter</button>
                 </a>
                 {% endif %}
             </div>
         </div>
-    </div>
 
-    <!-- Modal for Chapter Description -->
-    <div class="modal fade" id="chapterModal{{ chapter.id }}" tabindex="-1" role="dialog"
-        aria-labelledby="chapterModalLabel{{ chapter.id }}" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="chapterModalLabel{{ chapter.id }}">Chapter Description</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <p>{{ chapter.description }}</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <!-- Modal for Chapter Description -->
+        <div class="modal fade" id="chapterModal{{ chapter.id }}" tabindex="-1" role="dialog"
+            aria-labelledby="chapterModalLabel{{ chapter.id }}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="chapterModalLabel{{ chapter.id }}">Chapter Description</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>{{ chapter.description }}</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-
     {% endfor %}
+    </div>
 </div>
 {% endblock %}
