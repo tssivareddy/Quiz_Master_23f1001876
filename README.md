@@ -19,8 +19,8 @@ Before running this application, ensure that you have the following software ins
 1. Clone the repository to your local machine:
 
    ```bash
-   git clone https://github.com/Quiz_Master_23f1001876.git
-   cd <your-project-directory>
+   git clone https://github.com/tssivareddy/Quiz_Master_23f1001876.git
+   cd Quiz_Master_23f1001876
    ```
 
 2. Create a virtual environment (optional but recommended):
@@ -73,5 +73,3 @@ Before running this application, ensure that you have the following software ins
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 ```
-
-You can simply copy and paste this content into your `README.md` file. Make sure to replace `<your-repository-url>` with your actual repository URL.
