@@ -19,7 +19,7 @@ Before running this application, ensure that you have the following software ins
 1. Clone the repository to your local machine:
 
    ```bash
-   git clone <your-repository-url>
+   git clone https://github.com/tssivareddy/Quiz_Master_23f1001876.git
    cd <your-project-directory>
    ```
 
