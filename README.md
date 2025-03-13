@@ -26,20 +26,20 @@ Before running this application, ensure that you have the following software ins
 2. Create a virtual environment (optional but recommended):
 
    ```bash
-   python3.9 -m venv venv
+   python3.9 -m venv myenv
    ```
 
 3. Activate the virtual environment:
    - On Windows:
 
      ```bash
-     .\venv\Scripts\activate
+     .\mvenv\Scripts\activate
      ```
 
    - On macOS/Linux:
 
      ```bash
-     source venv/bin/activate
+     source mvenv/bin/activate
      ```
 
 4. Install the required dependencies listed in `requirements.txt`:
