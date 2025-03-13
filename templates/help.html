@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Help-Desk{% endblock %}
+{% block content %}
+<div>
+    <h3 class="contactTitle">Contact Us</h3>
+    <p class="messageHandler"></p>
+    <div class="form-group">
+        <form method="post">
+            <label>Message for Help</label>
+            <br>
+            <br>
+            <textarea type="name" name="message" class="queryMessage" class="form-control"
+                placeholder="Enter Your Problem" required></textarea>
+        </form>
+        <br>
+        <button type="button" id="submitBtn" class="btn btn-secondary">Submit</button>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    try {
+        document.getElementById('submitBtn').addEventListener("click", async (e) => {
+            e.preventDefault();
+            let message = document.querySelector('.queryMessage').value;
+            let data = { message: message };
+            let response = await fetch("http://127.0.0.1:5000/api/auth/contact", {
+                method: "post",
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            })
+            if (response.ok) {
+                // let responseData = await response.json();
+                // console.log(response)
+                // console.log(responseData)
+                // console.log(responseData.message)
+                alert("Message sent to admin")
+                document.querySelector('.messageHandler').innerHTML = `Message sent to admin`;
+                document.querySelector('.queryMessage').value = ""
+            } else {
+                let errorResponse = await response.json();  
+                console.error(errorResponse);  
+                document.querySelector('.messageHandler').innerText = errorResponse.error || 'An error occurred.';
+            }
+        });
+    } catch (error) {
+        console.log({ "error": error })
+    }
+</script>
+{% endblock %}

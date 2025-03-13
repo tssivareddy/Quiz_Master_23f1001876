@@ -8,40 +8,42 @@
   <hr>
   <!-- Display Subjects -->
   <h2>Subjects</h2>
-  {% for subject in subjects %}
-  <div class="card mb-3">
-    <div class="card-header">
-      <h3>
-        <a href="{{ url_for('view_subject', id=subject.id) }}">{{ subject.name }}</a>
-      </h3>
-      <div class="subject_container">
-        <!-- Info button to trigger modal -->
-        <button type="button" class="btn btn-info btn-sm" data-bs-toggle="modal"
-          data-bs-target="#subjectModal{{ subject.id }}">
-          <i class="fas fa-info-circle"></i> Info
-        </button>
+  <div class="cardsContainer">
+    {% for subject in subjects %}
+    <div class="displayCard">
+      <div class="card-header">
+        <h3>
+          <a href="{{ url_for('view_subject', id=subject.id) }}">{{ subject.name }}</a>
+        </h3>
+        <div class="subject_container">
+          <!-- Info button to trigger modal -->
+          <button type="button" class="btn btn-info btn-sm" data-bs-toggle="modal"
+            data-bs-target="#subjectModal{{ subject.id }}">
+            <i class="fas fa-info-circle"></i> Info
+          </button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Modal for Subject Description -->
-  <div class="modal fade" id="subjectModal{{ subject.id }}" tabindex="-1" role="dialog"
-    aria-labelledby="subjectModalLabel{{ subject.id }}" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="subjectModalLabel{{ subject.id }}">Subject Description</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <p>{{ subject.description }}</p>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    <!-- Modal for Subject Description -->
+    <div class="modal fade" id="subjectModal{{ subject.id }}" tabindex="-1" role="dialog"
+      aria-labelledby="subjectModalLabel{{ subject.id }}" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="subjectModalLabel{{ subject.id }}">Subject Description</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>{{ subject.description }}</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
         </div>
       </div>
     </div>
+    {% endfor %}
   </div>
-  {% endfor %}
 </div>
 {% endblock %}

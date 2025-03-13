@@ -4,21 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>{{ quiz.chapter.subject.name }} - {{ quiz.chapter.name }} Quiz</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body>
     <div class="container">
         <h1>{{ quiz.chapter.subject.name }} - {{ quiz.chapter.name }}</h1>
-        <div id="timer">Time Remaining: {{ quiz.time_duration }} </div>
+
         <hr>
+
+        <!-- Timer display -->
+        <div id="timer" class="text-center mb-4">
+            <h3>Time Remaining: <span id="timer-display">{{quiz.time_duration}}</span></h3>
+        </div>
 
         <form id="quizForm" method="POST" action="{{ url_for('submit_quiz', quiz_id=quiz.id) }}">
             {% for question in quiz.questions %}
             <div class="card mb-3">
                 <div class="card-body">
-                    <h5 class="card-title">Question : {{ question.question_statement }}</h5>
+                    <h5 class="card-title">Question: {{ question.question_statement }}</h5>
                     <div class="form-check">
                         <input class="form-check-input" type="radio" name="question_{{ question.id }}" value="1">
                         <label class="form-check-label">{{ question.option1 }}</label>
@@ -41,8 +46,50 @@
             <button type="submit" class="btn btn-primary">Submit Quiz</button>
         </form>
     </div>
-</body>
-<script src="{{ url_for('static', filename='js/Quiz.js') }}"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+    <script>
+        // Get the timer element and quiz form
+        const timerElement = document.getElementById('timer-display');
+        const quizForm = document.getElementById('quizForm');
+
+        // Parse the quiz duration (HH:MM) passed from the backend
+        const [hours, minutes] = "{{ quiz.time_duration }}".split(':').map(Number);
+        let totalTimeRemaining = (hours * 3600) + (minutes * 60); // Convert to total seconds
+
+        // Update the timer every second
+        function updateTimer() {
+            const hoursRemaining = Math.floor(totalTimeRemaining / 3600);
+            const minutesRemaining = Math.floor((totalTimeRemaining % 3600) / 60);
+            const secondsRemaining = totalTimeRemaining % 60;
+
+            // Display time in format HH:MM:SS
+            timerElement.innerText = `${String(hoursRemaining).padStart(2, '0')}:${String(minutesRemaining).padStart(2, '0')}:${String(secondsRemaining).padStart(2, '0')}`;
+
+            // If time is up, submit the quiz automatically
+            if (totalTimeRemaining <= 0) {
+                clearInterval(timerInterval);
+                quizForm.submit(); // Auto-submit the quiz when time is up
+            } else {
+                totalTimeRemaining--; // Decrement the timer every second
+            }
+        }
+
+        // Start the timer
+        const timerInterval = setInterval(updateTimer, 1000);
+        // Disable right-click and keyboard shortcuts
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+            alert("Right-click is disabled during the quiz.");
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.ctrlKey || e.key === 'F5' || e.key === 'F12') {
+                e.preventDefault();
+                alert("Keyboard shortcuts are disabled during the quiz.");
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
 </html>

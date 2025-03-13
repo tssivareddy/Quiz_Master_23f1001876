@@ -246,3 +246,10 @@ def register_admin_routes(app):
                 if user_answer_str == str(score.question.correct_option):
                     quizzes[quiz_id]['score'] += 1
         return render_template('view_results.html', quizzes=quizzes, user = user)
+    
+    # @app.route('/admin/admin_graph/<int:user_id>', methods=["GET", "POST"])
+    # @login_required
+    # @admin_required
+    # def admin_graph(user_id):
+    #     quiz = Quiz.query.get_or_404(user_id) 
+    #     return render_template('view_quiz.html', quiz=quiz)

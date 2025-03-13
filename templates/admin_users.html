@@ -10,6 +10,7 @@
         <tr>
           <th>Username</th>
           <th>Email</th>
+          <th>Graphs</th>
           <th>View</th>
           <th>delete</th>
         </tr>
@@ -20,6 +21,7 @@
             <tr>
               <td>{{ user.username }}</td>
               <td>{{ user.email }}</td>
+              <td><a href="/graphs/{{user.id}}"><button type="button" class="btn btn-primary">Graphs</button></a></td>
               <td><a href="/view_results/{{user.id}}"><button type="button" class="btn btn-primary">View</button></a></td>
               <td><a href="/delete/{{user.id}}"><button type="button" class="btn btn-danger">Delete</button></a></td>
             </tr>
